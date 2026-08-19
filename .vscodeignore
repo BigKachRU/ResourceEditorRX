@@ -1,0 +1,15 @@
+.vscode/**
+.vscode-test/**
+.npm-cache/**
+dist/**
+out/test/**
+scripts/**
+src/**
+.gitignore
+.yarnrc
+RESOURCEEDITORRX-DEVELOPMENT.md
+**/tsconfig.json
+**/eslint.config.mjs
+**/*.map
+**/*.ts
+**/.vscode-test.*

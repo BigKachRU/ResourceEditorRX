@@ -1,0 +1,93 @@
+{
+  "name": "resourceeditorrx",
+  "displayName": "ResourceEditorRX",
+  "description": "Редактор парных файлов ресурсов Directum RX (.resx и .ru.resx) для Visual Studio Code.",
+  "version": "1.0.0",
+  "publisher": "kachurin-aa",
+  "author": "Kachurin_AA",
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:resourceeditorrx.openResourceEditor",
+    "onCommand:resourceeditorrx.searchResxValue",
+    "onCustomEditor:resourceeditorrx.resourcesEditor"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "resourceeditorrx.resourcesEditor",
+        "displayName": "ResourceEditorRX",
+        "selector": [
+          {
+            "filenamePattern": "*.resx"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "resourceeditorrx.openResourceEditor",
+        "title": "ResourceEditorRX: открыть парный редактор"
+      },
+      {
+        "command": "resourceeditorrx.searchResxValue",
+        "title": "ResourceEditorRX: найти по значению"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "resourceeditorrx.openResourceEditor",
+          "when": "resourceExtname == .resx",
+          "group": "navigation@1"
+        },
+        {
+          "command": "resourceeditorrx.searchResxValue",
+          "when": "resourceExtname == .resx",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "resourceeditorrx.openResourceEditor",
+          "when": "resourceExtname == .resx",
+          "group": "navigation@1"
+        },
+        {
+          "command": "resourceeditorrx.searchResxValue",
+          "when": "resourceExtname == .resx",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "package:vsix": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vsce package --allow-missing-repository --out dist/ResourceEditorRX.vsix",
+    "install:extension": "powershell -ExecutionPolicy Bypass -File ./scripts/install-extension.ps1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.95.0",
+    "@typescript-eslint/eslint-plugin": "^8.67.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "@vscode/test-cli": "0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3"
+  }
+}
