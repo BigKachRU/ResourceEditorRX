@@ -45,7 +45,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-extension.ps1 -Profil
 powershell -ExecutionPolicy Bypass -File .\scripts\install-extension.ps1 -SkipBuild -DryRun
 ```
 
-Скрипт использует Node из `PATH` или portable Node из `.ds\.tools\node`, выполняет компиляцию, собирает `dist\ResourceEditorRX.vsix` и устанавливает его через VS Code CLI.
+Скрипт использует Node из `PATH`, выполняет компиляцию, собирает `dist\ResourceEditorRX.vsix` и устанавливает его через VS Code CLI.
 
 ## Обновление каркаса расширения
 
