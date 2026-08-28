@@ -2,8 +2,6 @@
 
 Все заметные изменения расширения ResourceEditorRX документируются в этом файле.
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
-
 ## [1.0.0] - 2026-08-19
 
 - Добавлен парный редактор Resources для одновременного изменения `.resx` и `.ru.resx`.
