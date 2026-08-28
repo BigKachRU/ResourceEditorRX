@@ -7,7 +7,7 @@
 3. Запустите `npm run compile` и `npm run lint`.
 4. Нажмите `F5` в Visual Studio Code, чтобы открыть Extension Development Host.
 
-## Проверки
+## Проверки сборки
 
 - `npm test` — компиляция, lint и тесты в изолированном экземпляре VS Code;
 - `npm run package:vsix` — сборка `dist/ResourceEditorRX.vsix`;
